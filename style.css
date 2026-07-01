@@ -1,0 +1,637 @@
+/* 全局基础样式：统一盒模型、颜色变量和页面字体 */
+:root {
+  --mint: #cfeedd;
+  --mint-strong: #9ed8b9;
+  --cream: #fff8e8;
+  --warm-yellow: #f8cf75;
+  --deep-green: #1f5b45;
+  --text: #20382f;
+  --muted: #64756e;
+  --white: #ffffff;
+  --shadow: 0 18px 45px rgba(31, 91, 69, 0.14);
+  --soft-shadow: 0 10px 28px rgba(31, 91, 69, 0.1);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  background: var(--cream);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 顶部导航栏：白色背景、轻阴影、固定在页面顶部 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(31, 91, 69, 0.08);
+  box-shadow: 0 8px 24px rgba(31, 91, 69, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.navbar {
+  width: min(1180px, calc(100% - 36px));
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deep-green);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.brand-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: inset 0 -4px 0 rgba(31, 91, 69, 0.08);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 9px 12px;
+  border-radius: 999px;
+  color: var(--deep-green);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover {
+  background: var(--mint);
+  transform: translateY(-2px);
+}
+
+/* 页面通用区块：控制最大宽度、留白和锚点偏移 */
+.section,
+.advantage-content {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-anchor {
+  scroll-margin-top: 90px;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--deep-green);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--deep-green);
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  line-height: 1.22;
+}
+
+.soft-section {
+  width: 100%;
+  max-width: none;
+  padding-left: max(18px, calc((100% - 1180px) / 2));
+  padding-right: max(18px, calc((100% - 1180px) / 2));
+  background: linear-gradient(180deg, rgba(207, 238, 221, 0.48), rgba(255, 248, 232, 0.72));
+}
+
+/* Hero 区域：渐变插画背景、半透明内容卡片和波浪分割线 */
+.hero {
+  position: relative;
+  min-height: 720px;
+  display: grid;
+  place-items: center;
+  padding: 110px 18px 150px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(248, 207, 117, 0.58), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(158, 216, 185, 0.75), transparent 28%),
+    linear-gradient(135deg, #e4f5e9 0%, #fff8e8 52%, #f8df9c 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 90px 9% 120px;
+  border: 2px dashed rgba(31, 91, 69, 0.14);
+  border-radius: 42px;
+  pointer-events: none;
+}
+
+.hero-card {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  padding: clamp(30px, 5vw, 56px);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-card h1 {
+  margin: 0;
+  color: var(--deep-green);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+.hero-card h2 {
+  margin: 18px 0 16px;
+  color: #2e6c53;
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+  line-height: 1.3;
+}
+
+.hero-text {
+  margin: 0 auto;
+  max-width: 630px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(31, 91, 69, 0.18);
+}
+
+.btn-primary {
+  color: var(--white);
+  background: var(--deep-green);
+}
+
+.btn-secondary {
+  color: var(--deep-green);
+  background: var(--warm-yellow);
+}
+
+.hero-art {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: var(--soft-shadow);
+  font-size: 4rem;
+  transform: rotate(-8deg);
+}
+
+.hero-cat-one {
+  left: 9%;
+  bottom: 24%;
+}
+
+.hero-cat-two {
+  right: 10%;
+  top: 24%;
+  transform: rotate(8deg);
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 88px;
+  background: var(--cream);
+  clip-path: ellipse(72% 58% at 50% 100%);
+}
+
+/* 流程卡片：上方浅绿色色块，下方文字说明 */
+.process-grid,
+.service-grid,
+.advantage-grid,
+.pain-grid,
+.pricing-grid,
+.team-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.process-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.process-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.process-card:hover,
+.feature-card:hover,
+.pain-card:hover,
+.metric-card:hover,
+.team-card:hover,
+.advantage-card:hover,
+.safety-item:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+}
+
+.process-top {
+  display: grid;
+  min-height: 132px;
+  place-items: center;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(248, 207, 117, 0.42), transparent 30%),
+    var(--mint);
+}
+
+.process-top span {
+  font-size: 3.3rem;
+}
+
+.process-body {
+  padding: 24px;
+}
+
+.process-body h3,
+.feature-card h3,
+.pain-card h3,
+.advantage-card h3,
+.safety-item h3,
+.team-card h3 {
+  margin: 0 0 10px;
+  color: var(--deep-green);
+  font-size: 1.18rem;
+}
+
+.process-body p,
+.feature-card p,
+.pain-card p,
+.advantage-card p,
+.safety-item p,
+.team-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 服务内容卡片：图标、标题和说明 */
+.service-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-card,
+.pain-card,
+.team-card {
+  padding: 28px;
+  border: 1px solid rgba(31, 91, 69, 0.08);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-icon,
+.pain-card span {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--mint);
+  font-size: 1.8rem;
+}
+
+/* 品牌优势区域：深绿色渐变背景突出专业感 */
+.advantage-section {
+  padding: 92px 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(248, 207, 117, 0.28), transparent 30%),
+    linear-gradient(135deg, #1f5b45, #2f8062);
+}
+
+.light-heading h2,
+.light-heading .eyebrow {
+  color: var(--white);
+}
+
+.advantage-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.advantage-card {
+  min-height: 230px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px rgba(7, 42, 30, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.advantage-card span {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 248, 232, 0.94);
+  font-size: 1.7rem;
+}
+
+.advantage-card h3 {
+  color: var(--white);
+}
+
+.advantage-card p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 用户痛点区域：三张卡片解释市场机会 */
+.pain-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pain-card {
+  background: var(--white);
+}
+
+/* 商业模式区域：数据卡片突出价格与分成结构 */
+.pricing-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.metric-card {
+  display: grid;
+  min-height: 150px;
+  align-content: center;
+  justify-items: center;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--soft-shadow);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.metric-card strong {
+  color: var(--deep-green);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.metric-card span {
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* 风险控制区域：编号列表增强可信度 */
+.safety-list {
+  display: grid;
+  gap: 18px;
+}
+
+.safety-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.safety-item > span {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--deep-green);
+  background: var(--warm-yellow);
+  font-weight: 900;
+}
+
+/* 团队分工区域：角色头像和职责描述 */
+.team-section {
+  padding-top: 70px;
+}
+
+.team-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.team-card {
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 24px;
+  color: var(--deep-green);
+  background: linear-gradient(135deg, var(--mint), var(--warm-yellow));
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+/* 页脚：品牌承诺与口号 */
+.footer {
+  padding: 54px 18px;
+  color: var(--white);
+  text-align: center;
+  background: #173d30;
+}
+
+.footer h2 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.footer p {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.footer strong {
+  display: block;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+
+/* 返回顶部按钮：滚动后显示 */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 25;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--deep-green);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* 响应式布局：平板端减少列数 */
+@media (max-width: 980px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 0;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+  }
+
+  .process-grid,
+  .advantage-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-grid,
+  .pain-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-art {
+    opacity: 0.5;
+  }
+}
+
+/* 响应式布局：手机端单列展示，保证文字不拥挤 */
+@media (max-width: 640px) {
+  .section {
+    padding: 68px 0;
+  }
+
+  .hero {
+    min-height: 680px;
+    padding-top: 86px;
+  }
+
+  .hero::before,
+  .hero-art {
+    display: none;
+  }
+
+  .hero-card {
+    border-radius: 26px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .process-grid,
+  .service-grid,
+  .advantage-grid,
+  .pain-grid,
+  .pricing-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .safety-item {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+}
